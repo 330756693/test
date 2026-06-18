@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>消融实验结果整理</title>
+  <style>
+    body { margin: 0; font-family: "Microsoft YaHei", Arial, sans-serif; color: #202124; line-height: 1.62; }
+    header { padding: 32px 42px 26px; background: #f8fafc; border-bottom: 1px solid #dfe3e8; }
+    main { max-width: 1200px; margin: 0 auto; padding: 28px 34px 54px; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    h2 { margin: 28px 0 10px; font-size: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+    .stat { border: 1px solid #dfe3e8; border-radius: 8px; padding: 14px 16px; background: white; }
+    .stat span { display: block; color: #5f6368; font-size: 12px; }
+    .stat strong { display: block; margin-top: 6px; font-size: 23px; }
+    .note { background: #f1f4f8; border-left: 4px solid #245b8f; padding: 12px 14px; margin: 18px 0; }
+    img { width: 100%; border: 1px solid #dfe3e8; border-radius: 8px; margin: 12px 0 24px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #dfe3e8; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { text-align: left; background: #f1f4f8; padding: 8px; border-bottom: 1px solid #dfe3e8; white-space: nowrap; }
+    td { padding: 7px 8px; border-bottom: 1px solid #edf0f2; vertical-align: top; }
+    code { background: #eef2f6; padding: 2px 5px; border-radius: 4px; }
+    @media (max-width: 880px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>消融实验结果整理</h1>
+    <p>基于最终清洗问卷基线和场景化多模态框架，整理 UKB 外部知识转移、本地组学、多模态融合三类消融结果。</p>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="stat"><span>清洗问卷基线 AUC</span><strong>0.628</strong></div>
+      <div class="stat"><span>最佳 UKB 分支 AUC</span><strong>0.795</strong></div>
+      <div class="stat"><span>最佳本地多组学 AUC</span><strong>0.973</strong></div>
+      <div class="stat"><span>UKB 相对基线 ΔAUC</span><strong>+0.167</strong></div>
+    </section>
+    <p class="note">论文主线建议：M1 作为严格清洗问卷基线；M17 作为检测数据不足场景下的 UKB 外部知识增强；M10 作为本地组学充分场景下的最佳多模态模型；M11 用于说明在本地组学已充分时，额外 UKB 先验不一定继续提高。</p>
+
+    <h2>Figure 01：关键消融对比</h2>
+    <p>用途：展示论文中最重要的分支：清洗问卷基线、UKB增强、本地蛋白、本地代谢组、本地多组学和 UKB+本地多组学。</p>
+    <img src="figures/figure_01_key_ablation_overview.png" alt="关键消融对比" />
+
+    <h2>Figure 02：相对基线增益</h2>
+    <p>用途：显示每个分支相对 M1 的增量价值。红色为提升，蓝色为下降。</p>
+    <img src="figures/figure_02_delta_vs_clean_baseline.png" alt="相对基线增益" />
+
+    <h2>Figure 03：UKB 子模块消融</h2>
+    <p>用途：比较 UKB 的不同使用方式，包括专家分数、蒸馏、signature、惩罚机制、搜索/stacking 和最终 LGB-panel ExtraTrees。</p>
+    <img src="figures/figure_03_ukb_transfer_ablation.png" alt="UKB消融" />
+
+    <h2>Figure 04：本地组学消融</h2>
+    <p>用途：用热图比较本地蛋白、代谢组、蛋白+代谢组以及 UKB+本地组学在多个指标上的表现。这里是离散模型比较，不用折线，避免误读成连续趋势。</p>
+    <img src="figures/figure_04_local_omics_ablation.png" alt="本地组学消融" />
+
+    <h2>Figure 05：预定义模态累加路径</h2>
+    <p>用途：补充真正有“路径”含义的曲线图。线条只表示预先定义的检测模态累加路径，不表示时间趋势或连续剂量关系。</p>
+    <img src="figures/figure_05_modality_addition_paths.png" alt="模态累加路径" />
+
+    <h2>关键消融表</h2>
+    <div class="table-wrap"><table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>short_model</th>
+      <th>group</th>
+      <th>auc_mean</th>
+      <th>auc_sd</th>
+      <th>auprc_mean</th>
+      <th>balanced_accuracy_mean</th>
+      <th>f1_mean</th>
+      <th>sensitivity_mean</th>
+      <th>specificity_mean</th>
+      <th>brier_mean</th>
+      <th>delta_auc_vs_M1</th>
+      <th>delta_balanced_accuracy_vs_M1</th>
+      <th>delta_brier_vs_M1</th>
+      <th>paper_role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>M1 Clinical baseline</td>
+      <td>M1 Clinical</td>
+      <td>Clean questionnaire baseline</td>
+      <td>0.628</td>
+      <td>0.149</td>
+      <td>0.828</td>
+      <td>0.595</td>
+      <td>0.698</td>
+      <td>0.664</td>
+      <td>0.527</td>
+      <td>0.237</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>-0.000</td>
+      <td>Clean questionnaire baseline</td>
+    </tr>
+    <tr>
+      <td>M2 Clinical + UKB expert score</td>
+      <td>M2 UKB expert score</td>
+      <td>UKB transfer ablation</td>
+      <td>0.615</td>
+      <td>0.152</td>
+      <td>0.810</td>
+      <td>0.593</td>
+      <td>0.695</td>
+      <td>0.659</td>
+      <td>0.527</td>
+      <td>0.241</td>
+      <td>-0.013</td>
+      <td>-0.002</td>
+      <td>-0.003</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M4 Clinical + UKB signature score</td>
+      <td>M4 UKB signature score</td>
+      <td>UKB transfer ablation</td>
+      <td>0.625</td>
+      <td>0.148</td>
+      <td>0.826</td>
+      <td>0.597</td>
+      <td>0.698</td>
+      <td>0.664</td>
+      <td>0.530</td>
+      <td>0.243</td>
+      <td>-0.003</td>
+      <td>0.002</td>
+      <td>-0.005</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M6 Clinical + UKB top protein panel</td>
+      <td>M6 UKB top panel</td>
+      <td>UKB transfer ablation</td>
+      <td>0.647</td>
+      <td>0.172</td>
+      <td>0.835</td>
+      <td>0.575</td>
+      <td>0.686</td>
+      <td>0.653</td>
+      <td>0.497</td>
+      <td>0.234</td>
+      <td>0.019</td>
+      <td>-0.020</td>
+      <td>0.003</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M8 Clinical + local protein</td>
+      <td>M8 Local protein</td>
+      <td>Local omics ablation</td>
+      <td>0.571</td>
+      <td>0.181</td>
+      <td>0.798</td>
+      <td>0.560</td>
+      <td>0.737</td>
+      <td>0.759</td>
+      <td>0.360</td>
+      <td>0.251</td>
+      <td>-0.057</td>
+      <td>-0.035</td>
+      <td>-0.013</td>
+      <td>Local omics ablation</td>
+    </tr>
+    <tr>
+      <td>M9 Clinical + local metabolomics</td>
+      <td>M9 Local metabolomics</td>
+      <td>Local omics ablation</td>
+      <td>0.970</td>
+      <td>0.048</td>
+      <td>0.988</td>
+      <td>0.882</td>
+      <td>0.928</td>
+      <td>0.931</td>
+      <td>0.833</td>
+      <td>0.070</td>
+      <td>0.341</td>
+      <td>0.287</td>
+      <td>0.167</td>
+      <td>Local omics ablation</td>
+    </tr>
+    <tr>
+      <td>M10 Clinical + protein + metabolomics</td>
+      <td>M10 Local omics</td>
+      <td>Local omics ablation</td>
+      <td>0.973</td>
+      <td>0.047</td>
+      <td>0.989</td>
+      <td>0.899</td>
+      <td>0.938</td>
+      <td>0.941</td>
+      <td>0.857</td>
+      <td>0.075</td>
+      <td>0.345</td>
+      <td>0.304</td>
+      <td>0.163</td>
+      <td>Best local multimodal branch</td>
+    </tr>
+    <tr>
+      <td>M11 Clinical + UKB + protein + metabolomics</td>
+      <td>M11 UKB + local omics</td>
+      <td>Multimodal fusion ablation</td>
+      <td>0.964</td>
+      <td>0.051</td>
+      <td>0.985</td>
+      <td>0.895</td>
+      <td>0.932</td>
+      <td>0.931</td>
+      <td>0.860</td>
+      <td>0.083</td>
+      <td>0.335</td>
+      <td>0.300</td>
+      <td>0.154</td>
+      <td>Does UKB further improve local multimodal branch</td>
+    </tr>
+    <tr>
+      <td>M15 Clinical + UKB tuned hybrid top20</td>
+      <td>M15 UKB tuned hybrid</td>
+      <td>UKB transfer ablation</td>
+      <td>0.665</td>
+      <td>0.185</td>
+      <td>0.847</td>
+      <td>0.594</td>
+      <td>0.731</td>
+      <td>0.729</td>
+      <td>0.460</td>
+      <td>0.226</td>
+      <td>0.036</td>
+      <td>-0.001</td>
+      <td>0.012</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M16 Clinical + UKB local-prior union top20</td>
+      <td>M16 UKB union</td>
+      <td>UKB transfer ablation</td>
+      <td>0.657</td>
+      <td>0.155</td>
+      <td>0.835</td>
+      <td>0.603</td>
+      <td>0.728</td>
+      <td>0.706</td>
+      <td>0.500</td>
+      <td>0.228</td>
+      <td>0.029</td>
+      <td>0.008</td>
+      <td>0.009</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M17 Clinical + UKB LGB-panel ExtraTrees</td>
+      <td>M17 UKB LGB-panel ET</td>
+      <td>Best UKB-guided branch</td>
+      <td>0.795</td>
+      <td>0.166</td>
+      <td>0.893</td>
+      <td>0.744</td>
+      <td>0.873</td>
+      <td>0.921</td>
+      <td>0.567</td>
+      <td>0.161</td>
+      <td>0.167</td>
+      <td>0.149</td>
+      <td>0.077</td>
+      <td>Best limited-testing UKB-enhanced branch</td>
+    </tr>
+  </tbody>
+</table></div>
+
+    <h2>各组最佳模型</h2>
+    <div class="table-wrap"><table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>short_model</th>
+      <th>group</th>
+      <th>auc_mean</th>
+      <th>auc_sd</th>
+      <th>auprc_mean</th>
+      <th>balanced_accuracy_mean</th>
+      <th>f1_mean</th>
+      <th>sensitivity_mean</th>
+      <th>specificity_mean</th>
+      <th>brier_mean</th>
+      <th>delta_auc_vs_M1</th>
+      <th>delta_balanced_accuracy_vs_M1</th>
+      <th>delta_brier_vs_M1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>M17 Clinical + UKB LGB-panel ExtraTrees</td>
+      <td>M17 UKB LGB-panel ET</td>
+      <td>Best UKB-guided branch</td>
+      <td>0.795</td>
+      <td>0.166</td>
+      <td>0.893</td>
+      <td>0.744</td>
+      <td>0.873</td>
+      <td>0.921</td>
+      <td>0.567</td>
+      <td>0.161</td>
+      <td>0.167</td>
+      <td>0.149</td>
+      <td>0.077</td>
+    </tr>
+    <tr>
+      <td>M1 Clinical baseline</td>
+      <td>M1 Clinical</td>
+      <td>Clean questionnaire baseline</td>
+      <td>0.628</td>
+      <td>0.149</td>
+      <td>0.828</td>
+      <td>0.595</td>
+      <td>0.698</td>
+      <td>0.664</td>
+      <td>0.527</td>
+      <td>0.237</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>-0.000</td>
+    </tr>
+    <tr>
+      <td>M10 Clinical + protein + metabolomics</td>
+      <td>M10 Local omics</td>
+      <td>Local omics ablation</td>
+      <td>0.973</td>
+      <td>0.047</td>
+      <td>0.989</td>
+      <td>0.899</td>
+      <td>0.938</td>
+      <td>0.941</td>
+      <td>0.857</td>
+      <td>0.075</td>
+      <td>0.345</td>
+      <td>0.304</td>
+      <td>0.163</td>
+    </tr>
+    <tr>
+      <td>M11 Clinical + UKB + protein + metabolomics</td>
+      <td>M11 UKB + local omics</td>
+      <td>Multimodal fusion ablation</td>
+      <td>0.964</td>
+      <td>0.051</td>
+      <td>0.985</td>
+      <td>0.895</td>
+      <td>0.932</td>
+      <td>0.931</td>
+      <td>0.860</td>
+      <td>0.083</td>
+      <td>0.335</td>
+      <td>0.300</td>
+      <td>0.154</td>
+    </tr>
+    <tr>
+      <td>M15 Clinical + UKB tuned hybrid top20</td>
+      <td>M15 UKB tuned hybrid</td>
+      <td>UKB transfer ablation</td>
+      <td>0.665</td>
+      <td>0.185</td>
+      <td>0.847</td>
+      <td>0.594</td>
+      <td>0.731</td>
+      <td>0.729</td>
+      <td>0.460</td>
+      <td>0.226</td>
+      <td>0.036</td>
+      <td>-0.001</td>
+      <td>0.012</td>
+    </tr>
+  </tbody>
+</table></div>
+
+    <h2>输出文件说明</h2>
+    <p><code>tables/ablation_model_performance.csv</code> 是完整消融性能表；<code>tables/key_ablation_contrasts.csv</code> 是论文主表候选；<code>tables/best_model_by_ablation_group.csv</code> 是分组最佳模型。</p>
+  </main>
+</body>
+</html>

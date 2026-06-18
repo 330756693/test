@@ -1,0 +1,18 @@
+﻿item,value
+local_samples,55
+local_columns,5324
+ukb_samples,53013
+ukb_columns,1174
+ukb_local_overlap_proteins,1172
+selected_ukb_expert,LightGBM expert
+cv_repeats,5
+cv_splits,5
+local_top_k,80
+ukb_panel_k,40
+ukb_lgb_panel_k,75
+ukb_hybrid_lambda,2.0
+ukb_search_inner_splits,3
+prior_penalty_l2,0.025
+prior_penalty_boost,4.0
+prior_sign_lambda,0.015
+clinical_profile,clean_questionnaire

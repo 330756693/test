@@ -1,0 +1,7 @@
+﻿path,step_index,step,model,AUC,Balanced accuracy
+Protein-first path,0,Clinical,M1 Clinical baseline,0.6283333333333334,0.5951190476190475
+Protein-first path,1,+ Protein,M8 Clinical + local protein,0.5714285714285715,0.5596428571428571
+Protein-first path,2,+ Metabolomics,M10 Clinical + protein + metabolomics,0.973095238095238,0.899047619047619
+Metabolomics-first path,0,Clinical,M1 Clinical baseline,0.6283333333333334,0.5951190476190475
+Metabolomics-first path,1,+ Metabolomics,M9 Clinical + local metabolomics,0.9697619047619048,0.8823809523809523
+Metabolomics-first path,2,+ Protein,M10 Clinical + protein + metabolomics,0.973095238095238,0.899047619047619

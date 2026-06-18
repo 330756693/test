@@ -1,0 +1,9 @@
+﻿feature_set,n_features
+clinical,39
+ukb_overlap_proteins,1172
+ukb_top_protein_panel,40
+ukb_lgb_importance_panel,75
+ukb_lgb_gain_panel,75
+ukb_signature_bank,15
+local_proteins,3936
+local_metabolomics,1145

@@ -1,0 +1,8 @@
+﻿setting,n_features
+Clinical questionnaire only,39
+Clinical + UKB-guided panel,114
+Clinical + local omics,5120
+clinical_features,39
+ukb_panel_proteins,75
+local_proteins,3936
+local_metabolites,1145

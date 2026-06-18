@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>抑郁症预测项目多模态 EDA 结果报告</title>
+  <style>
+    :root {
+      --ink: #24313f;
+      --muted: #687586;
+      --line: #e3e8ef;
+      --paper: #ffffff;
+      --bg: #f6f8fb;
+      --blue: #3b6ea8;
+      --orange: #d55e00;
+      --green: #009e73;
+      --purple: #7e57c2;
+      --red: #b24745;
+      --soft-blue: #edf4fb;
+      --soft-orange: #fff4ec;
+      --soft-green: #edf8f4;
+      --soft-purple: #f4f0fb;
+      --shadow: 0 16px 44px rgba(32, 46, 70, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+      line-height: 1.68;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 22px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f6fb 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 34px 36px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 38px 0 14px;
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 12px; }
+    code {
+      background: #eef2f7;
+      border: 1px solid #dce3ec;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: .92em;
+    }
+
+    .muted { color: var(--muted); }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .chip {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+
+    .chip strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: rgba(246, 248, 251, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      padding: 12px 0;
+      margin-bottom: 22px;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .section-note {
+      background: #fff;
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      box-shadow: 0 8px 26px rgba(32, 46, 70, .05);
+      padding: 16px 18px;
+      margin: 12px 0 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .figure-card img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      margin: 12px 0 16px;
+      display: block;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f0f4f8;
+      border: 1px solid #dce5ee;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pill.blue { background: var(--soft-blue); color: var(--blue); }
+    .pill.orange { background: var(--soft-orange); color: var(--orange); }
+    .pill.green { background: var(--soft-green); color: var(--green); }
+    .pill.purple { background: var(--soft-purple); color: var(--purple); }
+    .pill.red { background: #fff1f1; color: var(--red); }
+
+    .explain {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcfe;
+      padding: 14px 15px;
+    }
+
+    .box h4 {
+      margin: 0 0 7px;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li { margin: 4px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 2px;
+      overflow: hidden;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .small-table td:first-child,
+    .small-table th:first-child { width: 34%; }
+
+    .callout {
+      border: 1px solid #f0d4a8;
+      background: #fff9ee;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .footer {
+      margin-top: 34px;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .chips, .grid-2, .explain { grid-template-columns: 1fr; }
+      .hero { padding: 26px 20px; }
+      .card { padding: 18px; }
+      .nav { position: static; }
+    }
+
+    @media print {
+      body { background: white; }
+      .nav { display: none; }
+      .card, .hero, .section-note { box-shadow: none; break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Multimodal exploratory data analysis</p>
+      <h1>抑郁症预测项目 EDA 结果说明报告</h1>
+      <p class="muted">
+        本报告汇总 <code>depression_data4_sheet1.csv</code> 的多模态探索性分析结果，说明每个图和每个表的用途、阅读方法和当前结果解释。
+        图表来自 <code>src/01_multimodal_eda.py</code>，生成日期：2026-05-12。
+      </p>
+      <div class="chips">
+        <div class="chip"><strong>55</strong><span>本地医院样本量</span></div>
+        <div class="chip"><strong>5,324</strong><span>原始变量列数</span></div>
+        <div class="chip"><strong>7</strong><span>结果图，均有 PNG/PDF</span></div>
+        <div class="chip"><strong>6</strong><span>结果统计表</span></div>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <a href="#summary">结果速览</a>
+      <a href="#figures">图结果说明</a>
+      <a href="#tables">表结果说明</a>
+      <a href="#methods">方法和注意事项</a>
+    </nav>
+
+    <section id="summary">
+      <h2>结果速览</h2>
+      <div class="grid-2">
+        <div class="section-note">
+          <h3>数据构成</h3>
+          <p>
+            当前队列共 55 例，其中非抑郁 17 例、抑郁 38 例。PHQ-9 分级为：无抑郁 17、轻度 4、中度 9、中重度 8、重度 17。
+            轻度组样本偏少，后续分级模型需要特别注意类别不均衡。
+          </p>
+        </div>
+        <div class="section-note">
+          <h3>模态质量</h3>
+          <p>
+            临床问卷、蛋白组、代谢组基本无缺失；炎症因子平均缺失率约 25.45%，表现为一批样本的炎症因子整块缺失。
+            后续涉及炎症因子的模型或统计检验，应单独说明缺失处理策略。
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>当前探索性结论：</strong>
+        临床问卷中的焦虑和睡眠相关条目与抑郁标签/严重程度高度相关，这符合临床共病和症状重叠预期；
+        生物组学中，代谢组信号最突出，尤其 C182、C346、C231、C359 等代谢物与严重程度呈较强负相关。
+        蛋白组有少量分级相关候选特征；炎症因子目前更多是名义趋势，未通过全局 FDR 校正。
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>图结果说明</h2>
+
+      <article class="card figure-card">
+        <h3>Figure 01：队列构成与临床表型</h3>
+        <div class="meta-row">
+          <span class="pill blue">文件：figure_01_cohort_overview.png / .pdf</span>
+          <span class="pill">用途：描述样本、标签和基础临床分布</span>
+        </div>
+        <img src="figures/figure_01_cohort_overview.png" alt="Cohort composition and clinical phenotype" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              可放在论文结果第一张或补充材料中，用来交代队列基本情况。A 展示二分类标签比例，B 展示 PHQ-9 分级人数，
+              C 检查 PHQ-9 总分和分级是否一致，D 展示年龄在抑郁/非抑郁组中的分布。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              抑郁组 38 例，占 69.1%；非抑郁组 17 例，占 30.9%。分级上，无抑郁和重度各 17 例，轻度仅 4 例。
+              PHQ-9 总分随分级递增，说明标签构建与量表总分一致。年龄分布两组有重叠，没有肉眼可见的强烈年龄分层。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card figure-card">
+        <h3>Figure 02：缺失情况与可分析特征空间</h3>
+        <div class="meta-row">
+          <span class="pill orange">文件：figure_02_missingness_qc.png / .pdf</span>
+          <span class="pill">用途：数据质量控制和预处理依据</span>
+        </div>
+        <img src="figures/figure_02_missingness_qc.png" alt="Data completeness and analyzable feature space" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              适合放在补充材料或方法部分，用来说明每个模态的特征数量、缺失率和可进入建模的数值变量规模。
+              后续写论文时，可用它支撑“为什么要对炎症因子单独处理缺失”的论述。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              排除标签和标签派生列后，临床 137 个特征、炎症 92 个、蛋白 3936 个、代谢 1145 个。
+              炎症因子缺失率约 25.45%，图 C 显示缺失集中在部分样本，而不是零散分布在个别因子上。
+              这提示炎症因子可能来自一个单独检测批次或子队列。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card figure-card">
+        <h3>Figure 03：炎症因子表达结构与严重程度趋势</h3>
+        <div class="meta-row">
+          <span class="pill orange">文件：figure_03_inflammation_landscape.png / .pdf</span>
+          <span class="pill">用途：专门观察炎症因子层面的模式</span>
+        </div>
+        <img src="figures/figure_03_inflammation_landscape.png" alt="Inflammatory signature structure" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              A 是炎症因子 Z-score 热图，适合观察整体炎症谱是否随标签或严重程度呈现分层。
+              B 是炎症因子与分级标签的 Spearman 趋势图，可作为候选炎症指标的初筛。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              Flt3L、NT-3、IFN-gamma 等与严重程度呈正向名义趋势，IL13、MMP-1、TRANCE 等呈负向趋势。
+              但这些炎症因子的全局 FDR q 值未达到 0.05，因此目前更适合作为探索性现象，而不是稳健候选标志物。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card figure-card">
+        <h3>Figure 04：四个模态的 PCA 低维结构</h3>
+        <div class="meta-row">
+          <span class="pill green">文件：figure_04_modality_pca.png / .pdf</span>
+          <span class="pill">用途：检查不同模态是否能自然区分标签</span>
+        </div>
+        <img src="figures/figure_04_modality_pca.png" alt="PCA by modality" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              PCA 图用于快速判断每个模态是否存在明显分层、离群样本或批次样结构。
+              点颜色代表抑郁二分类，点形状代表 PHQ-9 分级，椭圆表示组内主要分布区域。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              临床问卷模态的抑郁/非抑郁分离最明显，这符合症状量表对标签的直接贡献。
+              炎症因子组间重叠较多；蛋白组和代谢组存在一定结构和离群点，提示后续建模前需要做稳健标准化、交叉验证和离群敏感性分析。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card figure-card">
+        <h3>Figure 05：单变量候选特征发现</h3>
+        <div class="meta-row">
+          <span class="pill purple">文件：figure_05_univariate_candidate_screens.png / .pdf</span>
+          <span class="pill">用途：快速定位与标签相关的候选变量</span>
+        </div>
+        <img src="figures/figure_05_univariate_candidate_screens.png" alt="Univariate candidate feature discovery" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              这张图可以理解为“每个点代表一个特征”的候选特征筛选图。左图看抑郁/非抑郁二分类差异，
+              右图看特征是否随 PHQ-9 严重程度呈单调变化。点的颜色代表模态：蓝色为临床问卷，橙色为炎症因子，
+              绿色为蛋白组，紫色为代谢组。
+            </p>
+            <p>
+              横轴表示效应方向和效应大小。左图横轴是 <code>Cliff's delta</code>：大于 0 表示抑郁组整体更高，
+              小于 0 表示抑郁组整体更低，越接近 ±1 组间差异越强。右图横轴是 <code>Spearman rho</code>：
+              大于 0 表示随严重程度升高而升高，小于 0 表示随严重程度升高而降低，越接近 ±1 趋势越强。
+            </p>
+            <p>
+              纵轴是 <code>-log10(global FDR q-value)</code>，可以粗略理解为“校正后显著性有多强”。
+              点越高，q 值越小，统计证据越强。红色虚线对应 <code>q=0.05</code>，虚线以上通常可视为通过全局 FDR 校正。
+              中间黑色虚线是 0，表示没有方向性差异。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              二分类中全局 FDR&lt;0.05 的特征有 62 个，来自临床问卷 31 个和代谢组 31 个。
+              分级趋势中全局 FDR&lt;0.05 的特征有 108 个，来自临床 40 个、代谢组 55 个、蛋白组 13 个。
+              临床信号以焦虑和睡眠条目为主；组学信号中代谢组最集中。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card figure-card">
+        <h3>Figure 06：整合候选组学特征热图</h3>
+        <div class="meta-row">
+          <span class="pill purple">文件：figure_06_integrated_candidate_heatmap.png / .pdf</span>
+          <span class="pill">用途：展示最强组学候选特征在样本中的模式</span>
+        </div>
+        <img src="figures/figure_06_integrated_candidate_heatmap.png" alt="Integrated candidate feature heatmap" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              该图排除了临床问卷特征，只展示筛选出的组学候选变量，更适合用于论文中讲“潜在生物标志物”。
+              顶部色条为 PHQ-9 严重程度，热图颜色为每个特征标准化后的 Z-score。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              入选的 42 个候选组学特征中，36 个来自代谢组分级趋势、4 个来自蛋白组分级趋势、2 个来自代谢组二分类筛选。
+              C182、C346、C231、C359 等在严重程度升高时整体降低；C568 等呈相反方向。
+              这些变量是后续建模、通路注释和外部验证的重点候选。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card figure-card">
+        <h3>Figure 07：本地蛋白组与 UKB 蛋白表重叠</h3>
+        <div class="meta-row">
+          <span class="pill green">文件：figure_07_external_protein_overlap.png / .pdf</span>
+          <span class="pill">用途：评估外部验证或迁移分析的蛋白变量覆盖度</span>
+        </div>
+        <img src="figures/figure_07_external_protein_overlap.png" alt="Protein feature overlap with UKB" />
+        <div class="explain">
+          <div class="box">
+            <h4>怎么用</h4>
+            <p>
+              这张图用于判断本地蛋白组和 <code>UKB_Protein.csv</code> 在蛋白 ID 层面的重叠。
+              如果后续希望用 UKB 做外部验证或特征迁移，这张图可以先说明可比变量范围。
+            </p>
+          </div>
+          <div class="box">
+            <h4>结果解释</h4>
+            <p>
+              UKB 表中的 1172 个蛋白变量全部出现在本地蛋白组中；本地蛋白组还有 2764 个 UKB 表未覆盖的蛋白变量。
+              因此，针对 UKB 的蛋白验证应优先限制在这 1172 个重叠蛋白上。
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="tables">
+      <h2>表结果说明</h2>
+
+      <article class="card">
+        <h3>Table 01：cohort_summary.csv</h3>
+        <div class="meta-row">
+          <span class="pill blue"><a href="tables/cohort_summary.csv">打开 CSV</a></span>
+          <span class="pill">用途：队列样本量和标签分布汇总</span>
+        </div>
+        <table class="small-table">
+          <thead><tr><th>字段</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>n_samples</code></td><td>样本数量，当前为 55。</td></tr>
+            <tr><td><code>n_columns</code></td><td>原始数据总列数，当前为 5324。</td></tr>
+            <tr><td><code>binary_label_0/1</code></td><td>非抑郁和抑郁二分类人数，分别为 17 和 38。</td></tr>
+            <tr><td><code>severity_label_0-4</code></td><td>PHQ-9 分级人数，0 到 4 分别为 17、4、9、8、17。</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>解释：</strong>该表是所有描述性统计的基础。轻度组只有 4 例，分级预测时建议合并等级、使用有序模型，或在论文中明确说明类别不均衡带来的不确定性。
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Table 02：modality_qc_summary.csv</h3>
+        <div class="meta-row">
+          <span class="pill orange"><a href="tables/modality_qc_summary.csv">打开 CSV</a></span>
+          <span class="pill">用途：各模态变量数量和缺失情况</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>模态</th><th>排除标签后特征数</th><th>可用数值特征</th><th>平均缺失率</th><th>解释</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>临床问卷</td><td>137</td><td>122</td><td>0%</td><td>问卷数据完整，适合做临床基线和症状模型。</td></tr>
+            <tr><td>炎症因子</td><td>92</td><td>92</td><td>25.45%</td><td>缺失集中，需要单独处理。</td></tr>
+            <tr><td>蛋白组</td><td>3936</td><td>3936</td><td>0%</td><td>高维完整，适合特征筛选和降维。</td></tr>
+            <tr><td>代谢组</td><td>1145</td><td>1145</td><td>0%</td><td>完整且在当前分析中信号突出。</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>解释：</strong>该表支持后续预处理方案：炎症因子不宜和其他完整模态简单同等处理；蛋白组和代谢组高维但样本少，应使用严格交叉验证和正则化。
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Table 03：binary_mannwhitney_feature_screen.csv</h3>
+        <div class="meta-row">
+          <span class="pill red"><a href="tables/binary_mannwhitney_feature_screen.csv">打开 CSV</a></span>
+          <span class="pill">用途：抑郁 vs 非抑郁的单变量候选筛选</span>
+        </div>
+        <p>
+          每一行是一个特征。核心列包括 <code>median_control</code>、<code>median_depression</code>、
+          <code>cliffs_delta</code>、<code>p_value</code>、<code>q_global</code> 和 <code>q_within_modality</code>。
+          <code>cliffs_delta &gt; 0</code> 表示抑郁组整体更高，<code>&lt; 0</code> 表示抑郁组整体更低。
+        </p>
+        <table>
+          <thead><tr><th>Top 特征</th><th>模态</th><th>效应量</th><th>p 值</th><th>全局 q 值</th></tr></thead>
+          <tbody>
+            <tr><td>34、4.很难放松下来</td><td>clinical</td><td>0.991</td><td>1.41E-09</td><td>5.50E-06</td></tr>
+            <tr><td>GAD-7 程度分级</td><td>clinical</td><td>0.975</td><td>2.08E-09</td><td>5.50E-06</td></tr>
+            <tr><td>GAD-7 总分</td><td>clinical</td><td>0.991</td><td>5.33E-09</td><td>9.41E-06</td></tr>
+            <tr><td>C182</td><td>metabolomics</td><td>-0.978</td><td>9.13E-09</td><td>1.21E-05</td></tr>
+            <tr><td>34、1.感觉紧张、焦虑或急切</td><td>clinical</td><td>0.924</td><td>1.70E-08</td><td>1.62E-05</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>解释：</strong>全局 FDR&lt;0.05 的特征共 62 个，其中临床 31 个、代谢组 31 个。
+          临床 top 特征主要是焦虑相关条目，说明抑郁与焦虑症状高度共现；C182 等代谢物在抑郁组更低，是后续生物标志物分析的重点。
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Table 04：severity_spearman_feature_screen.csv</h3>
+        <div class="meta-row">
+          <span class="pill purple"><a href="tables/severity_spearman_feature_screen.csv">打开 CSV</a></span>
+          <span class="pill">用途：PHQ-9 分级严重程度趋势筛选</span>
+        </div>
+        <p>
+          每一行是一个特征与 0-4 分级标签的 Spearman 相关。<code>spearman_rho &gt; 0</code> 表示特征随严重程度升高而升高；
+          <code>&lt; 0</code> 表示随严重程度升高而降低。
+        </p>
+        <table>
+          <thead><tr><th>Top 特征</th><th>模态</th><th>rho</th><th>p 值</th><th>全局 q 值</th></tr></thead>
+          <tbody>
+            <tr><td>GAD-7 程度分级</td><td>clinical</td><td>0.914</td><td>2.04E-22</td><td>1.08E-18</td></tr>
+            <tr><td>GAD-7 总分</td><td>clinical</td><td>0.903</td><td>4.54E-21</td><td>1.20E-17</td></tr>
+            <tr><td>34、2.不能够停止或控制担忧</td><td>clinical</td><td>0.874</td><td>3.33E-18</td><td>5.88E-15</td></tr>
+            <tr><td>34、4.很难放松下来</td><td>clinical</td><td>0.846</td><td>4.52E-16</td><td>5.98E-13</td></tr>
+            <tr><td>C182</td><td>metabolomics</td><td>-0.844</td><td>5.85E-16</td><td>6.19E-13</td></tr>
+            <tr><td>C346</td><td>metabolomics</td><td>-0.827</td><td>7.00E-15</td><td>5.29E-12</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>解释：</strong>全局 FDR&lt;0.05 的特征共 108 个，包括临床 40 个、代谢组 55 个、蛋白组 13 个。
+          严重程度分析中代谢组信号更强，C182、C346 等随严重程度升高而降低，值得进入后续模型和通路解释。
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Table 05：top_integrated_candidate_features.csv</h3>
+        <div class="meta-row">
+          <span class="pill purple"><a href="tables/top_integrated_candidate_features.csv">打开 CSV</a></span>
+          <span class="pill">用途：整合后的组学候选特征清单</span>
+        </div>
+        <p>
+          该表汇总用于 Figure 06 热图的 42 个候选组学特征。字段 <code>screen</code> 表示该特征来自二分类筛选还是严重程度筛选；
+          <code>effect</code> 是对应效应量，<code>abs_effect</code> 用于排序。
+        </p>
+        <table>
+          <thead><tr><th>构成</th><th>数量</th><th>解释</th></tr></thead>
+          <tbody>
+            <tr><td>代谢组，严重程度筛选</td><td>36</td><td>当前最主要的组学信号来源。</td></tr>
+            <tr><td>蛋白组，严重程度筛选</td><td>4</td><td>少量蛋白候选进入整合热图。</td></tr>
+            <tr><td>代谢组，二分类筛选</td><td>2</td><td>对抑郁有无区分度强的代谢物。</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>解释：</strong>该表是下一步建模最方便的入口：可以先用这些变量做小特征集模型、相关网络、通路富集或外部验证。
+          由于当前样本量只有 55，建议把它作为候选发现清单，而不是最终标志物面板。
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Table 06：external_ukb_protein_overlap.csv</h3>
+        <div class="meta-row">
+          <span class="pill green"><a href="tables/external_ukb_protein_overlap.csv">打开 CSV</a></span>
+          <span class="pill">用途：可用于 UKB 验证的蛋白 ID 列表</span>
+        </div>
+        <p>
+          该表只有一列 <code>protein</code>，列出本地蛋白组和 UKB 蛋白表共有的蛋白 ID，共 1172 个。
+        </p>
+        <p>
+          <strong>解释：</strong>UKB 表中的蛋白变量全部被本地蛋白组覆盖，因此后续如果做 UKB 外部验证，可以直接从这 1172 个重叠蛋白出发。
+          本地额外的 2764 个蛋白目前无法在这个 UKB 表中验证，需要另找外部数据或只在本地交叉验证中使用。
+        </p>
+      </article>
+    </section>
+
+    <section id="methods">
+      <h2>方法和注意事项</h2>
+      <div class="card">
+        <h3>统计方法简述</h3>
+        <ul>
+          <li>二分类标签使用 Mann-Whitney U 检验，效应量为 Cliff's delta。</li>
+          <li>分级标签使用 Spearman 相关，效应量为 rho。</li>
+          <li>多重检验使用 Benjamini-Hochberg FDR，分别给出全局 q 值和模态内 q 值。</li>
+          <li>PCA 和热图使用中位数填补、标准化，并排除了 PHQ-9/标签派生列，避免标签泄漏。</li>
+          <li>临床问卷信号和组学生物标志物应分开解释；问卷条目更接近临床症状表型，组学变量更适合生物机制和预测模型探索。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>推荐下一步</h3>
+        <ul>
+          <li>先基于 <code>top_integrated_candidate_features.csv</code> 做小特征集模型，使用嵌套交叉验证评估稳定性。</li>
+          <li>对代谢物 C182、C346、C231、C359 等做注释和通路富集，确认其生物学含义。</li>
+          <li>炎症因子建议先做缺失机制分析，明确是检测批次缺失还是样本层面未检测。</li>
+          <li>蛋白组可用 <code>external_ukb_protein_overlap.csv</code> 作为外部验证变量空间。</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="footer">
+      报告路径：<code>results/eda/eda_report.html</code>。
+      所有解释均基于当前 55 例样本的探索性分析，正式论文中建议配合交叉验证、外部验证和敏感性分析。
+    </p>
+  </main>
+</body>
+</html>

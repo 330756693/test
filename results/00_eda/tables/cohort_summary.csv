@@ -1,0 +1,10 @@
+﻿metric,value
+n_samples,55
+n_columns,5324
+binary_label_0,17
+binary_label_1,38
+severity_label_0,17
+severity_label_1,4
+severity_label_2,9
+severity_label_3,8
+severity_label_4,17

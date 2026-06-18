@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>抑郁症预测项目结果索引</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #202124;
+      background: #ffffff;
+      line-height: 1.62;
+    }
+    header {
+      padding: 34px 42px 28px;
+      background: #f8fafc;
+      border-bottom: 1px solid #dfe3e8;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 30px 34px 54px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 0; }
+    h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: 0; }
+    p { margin: 8px 0; color: #4f5661; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid #dfe3e8;
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: #fff;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 14px;
+      color: #245b8f;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .note {
+      background: #f1f4f8;
+      border-left: 4px solid #245b8f;
+      padding: 12px 14px;
+      margin-top: 24px;
+      border-radius: 6px;
+    }
+    code {
+      background: #eef2f6;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 26px 24px 22px; }
+      main { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>抑郁症预测项目结果索引</h1>
+    <p>当前只保留论文主线会用到的结果：数据描述、主实验、关键消融、方法与实验初稿、文献方法对比。</p>
+  </header>
+  <main>
+    <section class="grid">
+      <article class="card">
+        <h2>00 数据分析</h2>
+        <p>队列描述、模态质量、缺失模式和候选特征概览。</p>
+        <a href="00_eda/eda_report.html">打开 EDA 报告</a>
+      </article>
+      <article class="card">
+        <h2>01 主实验</h2>
+        <p>AG-MERF 三条最终主支路：clinical-only、UKB-limited 和 local-omics。</p>
+        <a href="01_main_experiment/experiment_report.html">打开主实验报告</a>
+      </article>
+      <article class="card">
+        <h2>02 消融实验</h2>
+        <p>用于支撑数据可得性驱动的分支选择逻辑。</p>
+        <a href="02_ablation/ablation_report.html">打开消融实验报告</a>
+      </article>
+      <article class="card">
+        <h2>04 论文框架</h2>
+        <p>方法部分初稿、实验部分初稿和框架图草案。</p>
+        <a href="04_paper_framework/index.html">打开阶段索引</a>
+        <a href="04_paper_framework/methods_section_draft.html">方法草稿</a>
+        <a href="04_paper_framework/experiments_section_draft.html">实验草稿</a>
+      </article>
+      <article class="card">
+        <h2>05 文献方法对比</h2>
+        <p>复现近年抑郁预测论文中的命名方法，并按三类输入场景比较。</p>
+        <a href="05_literature_comparison_2026-06-07/literature_method_comparison_report.html">打开对比报告</a>
+      </article>
+    </section>
+    <section class="note">
+      <p><strong>查找建议：</strong>写结果部分优先看 <code>04_paper_framework/experiments_section_draft.html</code>；查最终数值看 <code>01_main_experiment</code>、<code>02_ablation</code> 和 <code>05_literature_comparison_2026-06-07</code>。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>实验部分初稿</title>
+  <style>:root { --ink: #202124; --muted: #4f5661; --line: #dfe3e8; --soft: #f8fafc; --blue: #245b8f; --bg: #ffffff; } * { box-sizing: border-box; } body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.78; } header { padding: 34px 42px 28px; background: var(--soft); border-bottom: 1px solid var(--line); } main { max-width: 1180px; margin: 0 auto; padding: 28px 34px 60px; } h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 0; } h2 { margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: 0; } h3 { margin: 18px 0 6px; font-size: 16px; color: #27364a; letter-spacing: 0; } p { margin: 8px 0; color: var(--muted); } code { background: #edf2f7; padding: 2px 5px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; color: #27364a; } .lead { max-width: 990px; color: #374151; font-size: 16px; } .embed-block { margin: 16px 0 18px; padding: 13px 15px; border: 1px solid #d8e2ec; border-left: 5px solid var(--blue); border-radius: 8px; background: #f7fafc; } .embed-table { margin: 14px 0 18px; } .table-wrap { margin: 10px 0 18px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background:#fff; max-height: 620px; } table { width: 100%; border-collapse: collapse; min-width: 860px; background: #fff; } th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; } th { position: sticky; top: 0; z-index: 1; background: #f3f6f9; color: #27364a; font-weight: 700; } tr:last-child td { border-bottom: none; } .figure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 22px; } figure { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; } figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; } figcaption { margin-top: 8px; color: #4f5661; font-size: 13px; line-height: 1.55; } .source-path { margin: -2px 0 10px; font-size: 12px; color: #6b7280; } @media (max-width: 900px) { header { padding: 26px 24px 22px; } main { padding: 24px; } .figure-grid { grid-template-columns: 1fr; } }</style>
+</head>
+<body>
+  <header>
+    <h1>实验部分初稿</h1>
+    <p class="lead">仅展示主实验、关键消融、本地组学贡献和文献对比的论文向图表；已移除不服务主线的探索性调参和全量明细。</p>
+  </header>
+  <main>
+<h2>Experimental Validation</h2>
+<h2>Experimental Rationale</h2>
+<p>本研究的实验设计围绕 availability-aware multimodal risk modeling framework 展开。实验目的并非简单比较若干学习器的分数高低，而是验证所提出框架能否在不同临床检测可得性条件下保持一致的风险建模逻辑，并判断外部知识和本地组学信息分别在何种场景中具有增益。</p>
+<p>因此，实验叙事按照三类临床可用信息逐层展开。第一类为仅具备泄漏控制后临床问卷信息的低成本筛查场景，用作严格基线。第二类为具备有限蛋白检测能力但无法获得完整本地组学的场景，用于评估 UKB 外部蛋白先验是否能够指导小样本本地风险建模。第三类为本地蛋白组和代谢组检测较完整的场景，用于评估患者自身组学信号对风险分层的增强作用。</p>
+<p>这样的实验结构与方法部分的门控分支相对应：三类输入场景分别进入 clinical-only、UKB-limited 和 local-omics 支路，并在统一风险输出空间中比较（Figure 1）。队列规模、模态构成和最终特征空间见 Table 1。基于这一设计，后续结果不再被组织成简单的模型排行，而是直接回答框架提出时面对的核心问题：在真实医院中，检测数据不完整、外部知识不能直接迁移、本地样本量有限且组学维度很高时，如何构建可解释、可验证且可按检测条件切换的抑郁表型风险模型。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../04_paper_framework/framework_diagram_draft.svg" alt="Figure 1. Experimental validation design."><figcaption>Figure 1. Experimental validation design.</figcaption></figure></div>
+<div class="embed-table"><h3>Table 1A. Cohort summary</h3><p class="source-path">Source: <code>results/00_eda/tables/cohort_summary.csv</code></p><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>n_samples</td>
+      <td>55</td>
+    </tr>
+    <tr>
+      <td>n_columns</td>
+      <td>5324</td>
+    </tr>
+    <tr>
+      <td>binary_label_0</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>binary_label_1</td>
+      <td>38</td>
+    </tr>
+    <tr>
+      <td>severity_label_0</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>severity_label_1</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>severity_label_2</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>severity_label_3</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <td>severity_label_4</td>
+      <td>17</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<div class="embed-table"><h3>Table 1B. Modality QC summary</h3><p class="source-path">Source: <code>results/00_eda/tables/modality_qc_summary.csv</code></p><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>modality</th>
+      <th>modality_label</th>
+      <th>columns_in_raw_block</th>
+      <th>features_after_target_exclusion</th>
+      <th>numeric_features_retained</th>
+      <th>mean_feature_missing_fraction</th>
+      <th>median_feature_missing_fraction</th>
+      <th>mean_sample_missing_fraction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>clinical</td>
+      <td>Clinical questionnaires</td>
+      <td>151</td>
+      <td>137</td>
+      <td>122</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <td>inflammation</td>
+      <td>Inflammatory factors</td>
+      <td>92</td>
+      <td>92</td>
+      <td>92</td>
+      <td>0.255</td>
+      <td>0.255</td>
+      <td>0.255</td>
+    </tr>
+    <tr>
+      <td>proteomics</td>
+      <td>Proteomics</td>
+      <td>3936</td>
+      <td>3936</td>
+      <td>3936</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <td>metabolomics</td>
+      <td>Metabolomics</td>
+      <td>1145</td>
+      <td>1145</td>
+      <td>1145</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>0.000</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<div class="embed-table"><h3>Table 1C. Feature-space summary for final branches</h3><p class="source-path">Source: <code>results/01_main_experiment/tables/feature_set_summary.csv</code></p><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature_set</th>
+      <th>n_features</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>clinical</td>
+      <td>39</td>
+    </tr>
+    <tr>
+      <td>ukb_overlap_proteins</td>
+      <td>1172</td>
+    </tr>
+    <tr>
+      <td>ukb_top_protein_panel</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>ukb_lgb_importance_panel</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>ukb_lgb_gain_panel</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>ukb_signature_bank</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>local_proteins</td>
+      <td>3936</td>
+    </tr>
+    <tr>
+      <td>local_metabolomics</td>
+      <td>1145</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2>Leakage-Controlled Clinical Reference</h2>
+<p>在多模态增强模型之前，本研究首先对临床问卷进行表型近邻审计，剔除抑郁症状近邻变量、诊断相关记录和结局衍生信息。该步骤的作用是定义低成本筛查场景中的可用输入，而不是把含有标签近邻信息的问卷变量包装成模型优势。经清洗后，临床支路保留 39 个非近邻问卷特征，用于构建 AG-MERF 的 clinical-only branch。</p>
+<p>在该低成本输入场景下，AG-MERF clinical-only branch 取得 AUC 0.866 ± 0.112、AUPRC 0.940 ± 0.058、balanced accuracy 0.794 和 Brier score 0.136（Table 2; Figure 2）。这一结果将 clinical-only branch 定义为后续两类增强场景的临床锚点，而不是一个孤立的基线模型：当检测不足时，引入 UKB-derived proteomic prior；当本地组学检测充分时，引入患者自身分子表征。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../01_main_experiment/figures/figure_02_local_model_auc_comparison.png" alt="Figure 2A. Main branch AUC comparison."><figcaption>Figure 2A. Main branch AUC comparison.</figcaption></figure><figure><img src="../01_main_experiment/figures/figure_03_metric_heatmap.png" alt="Figure 2B. Multi-metric heatmap of final and candidate branches."><figcaption>Figure 2B. Multi-metric heatmap of final and candidate branches.</figcaption></figure><figure><img src="../01_main_experiment/figures/figure_04_auc_gain_over_baseline.png" alt="Figure 2C. AUC gain over the clinical-only branch."><figcaption>Figure 2C. AUC gain over the clinical-only branch.</figcaption></figure></div>
+<div class="embed-table"><h3>Table 2. Final AG-MERF branch performance</h3><p class="source-path">Source: <code>results/01_main_experiment/tables/agmerf_main_branches.csv</code></p><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Framework</th>
+      <th>Branch</th>
+      <th>Selected estimator</th>
+      <th>Input space</th>
+      <th>AUC</th>
+      <th>AUPRC</th>
+      <th>Balanced accuracy</th>
+      <th>Brier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AG-MERF (ours)</td>
+      <td>Clinical-only</td>
+      <td>XGBoost</td>
+      <td>cleaned questionnaire</td>
+      <td>0.866 ± 0.112</td>
+      <td>0.940 ± 0.058</td>
+      <td>0.794</td>
+      <td>0.136</td>
+    </tr>
+    <tr>
+      <td>AG-MERF (ours)</td>
+      <td>UKB-limited</td>
+      <td>XGBoost + CatBoost anchored fusion</td>
+      <td>cleaned questionnaire + UKB LightGBM-gain panel</td>
+      <td>0.901 ± 0.116</td>
+      <td>0.947 ± 0.074</td>
+      <td>0.828</td>
+      <td>0.112</td>
+    </tr>
+    <tr>
+      <td>AG-MERF (ours)</td>
+      <td>Local-omics</td>
+      <td>BroadVote</td>
+      <td>cleaned questionnaire + local proteomics/metabolomics</td>
+      <td>0.976 ± 0.041</td>
+      <td>0.989 ± 0.019</td>
+      <td>0.887</td>
+      <td>0.070</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2>UKB-Derived Proteomic Prior in the Limited-Testing Scenario</h2>
+<p>在检测资源有限的场景中，UKB 外部蛋白组信息不被直接视为可迁移的患者风险分数，而是被转化为 targeted protein panel 的构建依据。该设计使外部大队列证据服务于本地小样本下的特征空间约束：临床支路仍然提供患者层面的基础风险估计，UKB-derived proteomic prior 只用于补充有限检测条件下的分子判别信息。</p>
+<p>在 AG-MERF 的 UKB-limited branch 中，模型采用 clinical-anchored fusion，将清洗问卷支路与 UKB LightGBM-gain panel 支路在同一概率空间融合。这里使用 gain-based panel 的意义在于，gain 反映树分裂带来的损失下降贡献，比单纯 split frequency 更接近某个蛋白在关键切分中实际提供了多少判别增益。</p>
+<p>经由这一临床锚定的有限检测支路，模型 AUC 提升至 0.901 ± 0.116，AUPRC 为 0.947 ± 0.074，balanced accuracy 为 0.828，Brier score 降至 0.112（Table 2）。对应消融结果进一步表明，UKB 信息只有在被压缩为本地可检测的蛋白面板后才更符合 limited-testing 场景（Figure 3）。因此，外部先验的主要价值在于指导有限检测面板，而不是替代本地风险建模。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../02_ablation/figures/figure_03_ukb_transfer_ablation.png" alt="Figure 3. UKB prior contribution under the limited-testing setting."><figcaption>Figure 3. UKB prior contribution under the limited-testing setting.</figcaption></figure></div></div>
+<h2>Patient-Derived Metabolomics Provides the Dominant Local Molecular Signal</h2>
+<p>在本地检测较充分的场景中，患者自身组学信息显著改变了模型表现。本地代谢组加入临床表示后，AUC 提升至 0.970 ± 0.048，balanced accuracy 达到 0.882；进一步整合本地蛋白组和代谢组后，AG-MERF local-omics branch 取得 AUC 0.976 ± 0.041 和 Brier score 0.070（Table 2）。模态加入路径进一步显示，性能提升主要由患者自身代谢组和完整本地组学支路驱动，而不是简单增加任意组学维度（Figure 4）。</p>
+<p>这一结果强调了外部先验和患者自身组学之间的场景边界：检测不足时，UKB 先验用于构建有限蛋白面板；本地组学充分可得时，患者自身代谢和组学信号成为主要信息来源。换言之，AG-MERF 并不追求在所有场景中堆叠同一组特征，而是根据可获得的数据类型切换风险建模支路。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../02_ablation/figures/figure_04_local_omics_ablation.png" alt="Figure 4A. Local omics ablation."><figcaption>Figure 4A. Local omics ablation.</figcaption></figure><figure><img src="../02_ablation/figures/figure_05_modality_addition_paths.png" alt="Figure 4B. Modality addition paths."><figcaption>Figure 4B. Modality addition paths.</figcaption></figure></div></div>
+<h2>Ablation Analysis Supports Scenario-Specific Fusion</h2>
+<p>消融实验进一步说明，本文框架的关键并不是把所有可用信息无差别拼接，而是根据检测场景选择合适的信息入口。关键对比围绕三个问题展开：临床输入如何被定义，UKB 信息应以何种形式进入 limited-testing branch，以及本地不同组学模态分别贡献了什么（Figure 5; Table 3）。</p>
+<p>结果显示，直接迁移 UKB 分数并未稳定增强临床参照，UKB 加入完整本地组学后也没有超过本地完整组学支路。相反，UKB-guided panel 在有限检测场景下表现更好，本地代谢组和完整组学在充分检测场景下表现更强。这组对比支持 availability-aware fusion 的设计逻辑：不同信息源的价值取决于患者实际可获得的数据类型，而不是取决于是否能被简单加入同一个模型。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../02_ablation/figures/figure_01_key_ablation_overview.png" alt="Figure 5A. Key ablation overview."><figcaption>Figure 5A. Key ablation overview.</figcaption></figure><figure><img src="../02_ablation/figures/figure_02_delta_vs_clean_baseline.png" alt="Figure 5B. Delta AUC across framework components."><figcaption>Figure 5B. Delta AUC across framework components.</figcaption></figure></div>
+<div class="embed-table"><h3>Table 3. Key ablation contrasts</h3><p class="source-path">Source: <code>results/02_ablation/tables/key_ablation_contrasts.csv</code></p><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>short_model</th>
+      <th>group</th>
+      <th>auc_mean</th>
+      <th>auc_sd</th>
+      <th>auprc_mean</th>
+      <th>balanced_accuracy_mean</th>
+      <th>f1_mean</th>
+      <th>sensitivity_mean</th>
+      <th>specificity_mean</th>
+      <th>brier_mean</th>
+      <th>delta_auc_vs_M1</th>
+      <th>delta_balanced_accuracy_vs_M1</th>
+      <th>delta_brier_vs_M1</th>
+      <th>paper_role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>M1 Clinical baseline</td>
+      <td>M1 Clinical</td>
+      <td>Clean questionnaire baseline</td>
+      <td>0.628</td>
+      <td>0.149</td>
+      <td>0.828</td>
+      <td>0.595</td>
+      <td>0.698</td>
+      <td>0.664</td>
+      <td>0.527</td>
+      <td>0.237</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>-0.000</td>
+      <td>Clean questionnaire baseline</td>
+    </tr>
+    <tr>
+      <td>M2 Clinical + UKB expert score</td>
+      <td>M2 UKB expert score</td>
+      <td>UKB transfer ablation</td>
+      <td>0.615</td>
+      <td>0.152</td>
+      <td>0.810</td>
+      <td>0.593</td>
+      <td>0.695</td>
+      <td>0.659</td>
+      <td>0.527</td>
+      <td>0.241</td>
+      <td>-0.013</td>
+      <td>-0.002</td>
+      <td>-0.003</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M4 Clinical + UKB signature score</td>
+      <td>M4 UKB signature score</td>
+      <td>UKB transfer ablation</td>
+      <td>0.625</td>
+      <td>0.148</td>
+      <td>0.826</td>
+      <td>0.597</td>
+      <td>0.698</td>
+      <td>0.664</td>
+      <td>0.530</td>
+      <td>0.243</td>
+      <td>-0.003</td>
+      <td>0.002</td>
+      <td>-0.005</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M6 Clinical + UKB top protein panel</td>
+      <td>M6 UKB top panel</td>
+      <td>UKB transfer ablation</td>
+      <td>0.647</td>
+      <td>0.172</td>
+      <td>0.835</td>
+      <td>0.575</td>
+      <td>0.686</td>
+      <td>0.653</td>
+      <td>0.497</td>
+      <td>0.234</td>
+      <td>0.019</td>
+      <td>-0.020</td>
+      <td>0.003</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M8 Clinical + local protein</td>
+      <td>M8 Local protein</td>
+      <td>Local omics ablation</td>
+      <td>0.571</td>
+      <td>0.181</td>
+      <td>0.798</td>
+      <td>0.560</td>
+      <td>0.737</td>
+      <td>0.759</td>
+      <td>0.360</td>
+      <td>0.251</td>
+      <td>-0.057</td>
+      <td>-0.035</td>
+      <td>-0.013</td>
+      <td>Local omics ablation</td>
+    </tr>
+    <tr>
+      <td>M9 Clinical + local metabolomics</td>
+      <td>M9 Local metabolomics</td>
+      <td>Local omics ablation</td>
+      <td>0.970</td>
+      <td>0.048</td>
+      <td>0.988</td>
+      <td>0.882</td>
+      <td>0.928</td>
+      <td>0.931</td>
+      <td>0.833</td>
+      <td>0.070</td>
+      <td>0.341</td>
+      <td>0.287</td>
+      <td>0.167</td>
+      <td>Local omics ablation</td>
+    </tr>
+    <tr>
+      <td>M10 Clinical + protein + metabolomics</td>
+      <td>M10 Local omics</td>
+      <td>Local omics ablation</td>
+      <td>0.973</td>
+      <td>0.047</td>
+      <td>0.989</td>
+      <td>0.899</td>
+      <td>0.938</td>
+      <td>0.941</td>
+      <td>0.857</td>
+      <td>0.075</td>
+      <td>0.345</td>
+      <td>0.304</td>
+      <td>0.163</td>
+      <td>Best local multimodal branch</td>
+    </tr>
+    <tr>
+      <td>M11 Clinical + UKB + protein + metabolomics</td>
+      <td>M11 UKB + local omics</td>
+      <td>Multimodal fusion ablation</td>
+      <td>0.964</td>
+      <td>0.051</td>
+      <td>0.985</td>
+      <td>0.895</td>
+      <td>0.932</td>
+      <td>0.931</td>
+      <td>0.860</td>
+      <td>0.083</td>
+      <td>0.335</td>
+      <td>0.300</td>
+      <td>0.154</td>
+      <td>Does UKB further improve local multimodal branch</td>
+    </tr>
+    <tr>
+      <td>M15 Clinical + UKB tuned hybrid top20</td>
+      <td>M15 UKB tuned hybrid</td>
+      <td>UKB transfer ablation</td>
+      <td>0.665</td>
+      <td>0.185</td>
+      <td>0.847</td>
+      <td>0.594</td>
+      <td>0.731</td>
+      <td>0.729</td>
+      <td>0.460</td>
+      <td>0.226</td>
+      <td>0.036</td>
+      <td>-0.001</td>
+      <td>0.012</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M16 Clinical + UKB local-prior union top20</td>
+      <td>M16 UKB union</td>
+      <td>UKB transfer ablation</td>
+      <td>0.657</td>
+      <td>0.155</td>
+      <td>0.835</td>
+      <td>0.603</td>
+      <td>0.728</td>
+      <td>0.706</td>
+      <td>0.500</td>
+      <td>0.228</td>
+      <td>0.029</td>
+      <td>0.008</td>
+      <td>0.009</td>
+      <td>UKB transfer ablation</td>
+    </tr>
+    <tr>
+      <td>M17 Clinical + UKB LGB-panel ExtraTrees</td>
+      <td>M17 UKB LGB-panel ET</td>
+      <td>Best UKB-guided branch</td>
+      <td>0.795</td>
+      <td>0.166</td>
+      <td>0.893</td>
+      <td>0.744</td>
+      <td>0.873</td>
+      <td>0.921</td>
+      <td>0.567</td>
+      <td>0.161</td>
+      <td>0.167</td>
+      <td>0.149</td>
+      <td>0.077</td>
+      <td>Best limited-testing UKB-enhanced branch</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2>Risk Probability Distributions Provide Patient-Level Interpretability</h2>
+<p>除整体性能指标外，关键支路的预测风险概率分布也呈现出与判别指标一致的分层趋势。clinical-only branch 已经形成可用的风险排序，UKB-guided limited panel 在有限检测场景下进一步扩大两类样本的风险差异，而完整本地组学支路显示出更清晰的风险分层结构（Figure 6; Table 2）。</p>
+<p>该分析的意义不是替代 AUC 等整体指标，也不是从概率分布中推断机制，而是展示增强支路如何改变个体层面的风险排序。如果一个支路既提高整体判别指标，又在风险概率分布上形成更清晰的组间差异，则其更容易被解释为面向个体化风险分层的模型。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../01_main_experiment/figures/figure_05_prediction_risk_distribution.png" alt="Figure 6. Predicted risk distributions across key AG-MERF branches."><figcaption>Figure 6. Predicted risk distributions across key AG-MERF branches.</figcaption></figure></div></div>
+<h2>Reproduction-Based Comparison with Recent Depression Prediction Models</h2>
+<p>在完成主实验和消融实验后，本研究进一步加入近期抑郁症预测论文方法的实验对比，以评估 AG-MERF 在统一数据条件下相对于已有命名方法的表现。对比方法包括 TabNet-SHAP、weighted random forest (WRF)、JointAE-classifier、CrossAMF 和 GCN-Attention。这里复现的是各论文方法的核心建模机制，并按 clinical questionnaire only、clinical + UKB-guided panel 和 clinical + local omics 三类输入场景分别比较。</p>
+<p>在与近期抑郁症预测方法的实验对比中，AG-MERF 在三类输入场景中均保持了竞争性表现（Table 4; Figure 7）。仅使用临床问卷时，AG-MERF clinical-only branch 取得 AUC 0.866 ± 0.112，高于 WRF 的 0.804 ± 0.144 以及其他深度表格模型，说明泄漏控制后的问卷变量仍包含可利用的非线性风险结构。</p>
+<p>在 UKB-guided limited panel 场景中，AG-MERF UKB-limited branch 取得 AUC 0.901 ± 0.116，高于 WRF 的 0.815 ± 0.178、JointAE-classifier 的 0.692 ± 0.157、CrossAMF 的 0.672 ± 0.149、TabNet-SHAP 的 0.597 ± 0.178 和 GCN-Attention 的 0.540 ± 0.158（Table 4）。该结果说明，在小样本 limited-testing 场景中，直接堆叠注意力融合或图结构模型并不一定优于经过外部先验约束的临床锚定风险 refinement。</p>
+<p>在本地组学充分可得的场景中，AG-MERF local-omics branch 取得 AUC 0.976 ± 0.041，高于 WRF 的 0.959 ± 0.059、GCN-Attention 的 0.885 ± 0.107、JointAE-classifier 的 0.875 ± 0.116、TabNet-SHAP 的 0.866 ± 0.122 和 CrossAMF 的 0.850 ± 0.103（Table 4）。这一结果与本文的场景化框架设计相一致：随着检测信息从临床问卷扩展到外部先验辅助的有限蛋白面板，再到患者自身本地组学，模型能够在统一框架下逐步利用更丰富的风险信息。</p>
+
+<div class="embed-block"><div class="figure-grid"><figure><img src="../05_literature_comparison_2026-06-07/figures/figure_01_auc_by_setting.png" alt="Figure 7A. Reproduced literature-method AUC by input setting."><figcaption>Figure 7A. Reproduced literature-method AUC by input setting.</figcaption></figure><figure><img src="../05_literature_comparison_2026-06-07/figures/figure_02_metric_heatmap.png" alt="Figure 7B. Multi-metric heatmap for reproduced literature methods."><figcaption>Figure 7B. Multi-metric heatmap for reproduced literature methods.</figcaption></figure></div>
+<div class="embed-table"><h3>Table 4. Reproduced recent depression prediction methods</h3><p class="source-path">Source: <code>results/05_literature_comparison_2026-06-07/tables/literature_method_comparison_with_ours.csv</code></p><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>setting</th>
+      <th>method</th>
+      <th>auc_mean</th>
+      <th>auc_sd</th>
+      <th>auc_sem</th>
+      <th>auprc_mean</th>
+      <th>auprc_sd</th>
+      <th>auprc_sem</th>
+      <th>accuracy_mean</th>
+      <th>accuracy_sd</th>
+      <th>accuracy_sem</th>
+      <th>balanced_accuracy_mean</th>
+      <th>balanced_accuracy_sd</th>
+      <th>balanced_accuracy_sem</th>
+      <th>f1_mean</th>
+      <th>f1_sd</th>
+      <th>f1_sem</th>
+      <th>sensitivity_mean</th>
+      <th>sensitivity_sd</th>
+      <th>sensitivity_sem</th>
+      <th>specificity_mean</th>
+      <th>specificity_sd</th>
+      <th>specificity_sem</th>
+      <th>brier_mean</th>
+      <th>brier_sd</th>
+      <th>brier_sem</th>
+      <th>n_folds</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Clinical questionnaire only</td>
+      <td>AG-MERF (ours)</td>
+      <td>0.866</td>
+      <td>0.112</td>
+      <td>0.022</td>
+      <td>0.940</td>
+      <td>0.058</td>
+      <td>0.012</td>
+      <td>0.811</td>
+      <td>0.111</td>
+      <td>0.022</td>
+      <td>0.794</td>
+      <td>0.131</td>
+      <td>0.026</td>
+      <td>0.858</td>
+      <td>0.087</td>
+      <td>0.017</td>
+      <td>0.839</td>
+      <td>0.119</td>
+      <td>0.024</td>
+      <td>0.750</td>
+      <td>0.231</td>
+      <td>0.046</td>
+      <td>0.136</td>
+      <td>0.056</td>
+      <td>0.011</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Clinical questionnaire only</td>
+      <td>WRF</td>
+      <td>0.804</td>
+      <td>0.144</td>
+      <td>0.029</td>
+      <td>0.904</td>
+      <td>0.077</td>
+      <td>0.015</td>
+      <td>0.807</td>
+      <td>0.099</td>
+      <td>0.020</td>
+      <td>0.726</td>
+      <td>0.131</td>
+      <td>0.026</td>
+      <td>0.871</td>
+      <td>0.069</td>
+      <td>0.014</td>
+      <td>0.943</td>
+      <td>0.093</td>
+      <td>0.019</td>
+      <td>0.510</td>
+      <td>0.264</td>
+      <td>0.053</td>
+      <td>0.164</td>
+      <td>0.035</td>
+      <td>0.007</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical questionnaire only</td>
+      <td>JointAE-classifier</td>
+      <td>0.558</td>
+      <td>0.173</td>
+      <td>0.035</td>
+      <td>0.776</td>
+      <td>0.102</td>
+      <td>0.020</td>
+      <td>0.625</td>
+      <td>0.140</td>
+      <td>0.028</td>
+      <td>0.569</td>
+      <td>0.123</td>
+      <td>0.025</td>
+      <td>0.712</td>
+      <td>0.140</td>
+      <td>0.028</td>
+      <td>0.721</td>
+      <td>0.212</td>
+      <td>0.042</td>
+      <td>0.417</td>
+      <td>0.231</td>
+      <td>0.046</td>
+      <td>0.347</td>
+      <td>0.129</td>
+      <td>0.026</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical questionnaire only</td>
+      <td>TabNet-SHAP</td>
+      <td>0.553</td>
+      <td>0.207</td>
+      <td>0.041</td>
+      <td>0.779</td>
+      <td>0.116</td>
+      <td>0.023</td>
+      <td>0.640</td>
+      <td>0.127</td>
+      <td>0.025</td>
+      <td>0.533</td>
+      <td>0.143</td>
+      <td>0.029</td>
+      <td>0.754</td>
+      <td>0.107</td>
+      <td>0.021</td>
+      <td>0.829</td>
+      <td>0.180</td>
+      <td>0.036</td>
+      <td>0.237</td>
+      <td>0.299</td>
+      <td>0.060</td>
+      <td>0.240</td>
+      <td>0.052</td>
+      <td>0.010</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + UKB-guided panel</td>
+      <td>AG-MERF (ours)</td>
+      <td>0.901</td>
+      <td>0.116</td>
+      <td>0.023</td>
+      <td>0.947</td>
+      <td>0.074</td>
+      <td>0.015</td>
+      <td>0.858</td>
+      <td>0.115</td>
+      <td>0.023</td>
+      <td>0.828</td>
+      <td>0.140</td>
+      <td>0.028</td>
+      <td>0.896</td>
+      <td>0.089</td>
+      <td>0.018</td>
+      <td>0.905</td>
+      <td>0.124</td>
+      <td>0.025</td>
+      <td>0.750</td>
+      <td>0.250</td>
+      <td>0.050</td>
+      <td>0.112</td>
+      <td>0.055</td>
+      <td>0.011</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Clinical + UKB-guided panel</td>
+      <td>WRF</td>
+      <td>0.815</td>
+      <td>0.178</td>
+      <td>0.036</td>
+      <td>0.903</td>
+      <td>0.098</td>
+      <td>0.020</td>
+      <td>0.789</td>
+      <td>0.082</td>
+      <td>0.016</td>
+      <td>0.665</td>
+      <td>0.123</td>
+      <td>0.025</td>
+      <td>0.867</td>
+      <td>0.048</td>
+      <td>0.010</td>
+      <td>0.990</td>
+      <td>0.035</td>
+      <td>0.007</td>
+      <td>0.340</td>
+      <td>0.243</td>
+      <td>0.049</td>
+      <td>0.169</td>
+      <td>0.030</td>
+      <td>0.006</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + UKB-guided panel</td>
+      <td>JointAE-classifier</td>
+      <td>0.692</td>
+      <td>0.157</td>
+      <td>0.031</td>
+      <td>0.849</td>
+      <td>0.089</td>
+      <td>0.018</td>
+      <td>0.709</td>
+      <td>0.136</td>
+      <td>0.027</td>
+      <td>0.655</td>
+      <td>0.137</td>
+      <td>0.027</td>
+      <td>0.784</td>
+      <td>0.120</td>
+      <td>0.024</td>
+      <td>0.799</td>
+      <td>0.165</td>
+      <td>0.033</td>
+      <td>0.510</td>
+      <td>0.224</td>
+      <td>0.045</td>
+      <td>0.274</td>
+      <td>0.129</td>
+      <td>0.026</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + UKB-guided panel</td>
+      <td>CrossAMF</td>
+      <td>0.672</td>
+      <td>0.149</td>
+      <td>0.030</td>
+      <td>0.811</td>
+      <td>0.097</td>
+      <td>0.019</td>
+      <td>0.698</td>
+      <td>0.150</td>
+      <td>0.030</td>
+      <td>0.643</td>
+      <td>0.154</td>
+      <td>0.031</td>
+      <td>0.771</td>
+      <td>0.139</td>
+      <td>0.028</td>
+      <td>0.776</td>
+      <td>0.179</td>
+      <td>0.036</td>
+      <td>0.510</td>
+      <td>0.224</td>
+      <td>0.045</td>
+      <td>0.297</td>
+      <td>0.146</td>
+      <td>0.029</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + UKB-guided panel</td>
+      <td>TabNet-SHAP</td>
+      <td>0.597</td>
+      <td>0.178</td>
+      <td>0.036</td>
+      <td>0.816</td>
+      <td>0.095</td>
+      <td>0.019</td>
+      <td>0.644</td>
+      <td>0.098</td>
+      <td>0.020</td>
+      <td>0.526</td>
+      <td>0.110</td>
+      <td>0.022</td>
+      <td>0.759</td>
+      <td>0.081</td>
+      <td>0.016</td>
+      <td>0.838</td>
+      <td>0.148</td>
+      <td>0.030</td>
+      <td>0.213</td>
+      <td>0.251</td>
+      <td>0.050</td>
+      <td>0.239</td>
+      <td>0.066</td>
+      <td>0.013</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + UKB-guided panel</td>
+      <td>GCN-Attention</td>
+      <td>0.540</td>
+      <td>0.158</td>
+      <td>0.032</td>
+      <td>0.797</td>
+      <td>0.084</td>
+      <td>0.017</td>
+      <td>0.520</td>
+      <td>0.156</td>
+      <td>0.031</td>
+      <td>0.479</td>
+      <td>0.163</td>
+      <td>0.033</td>
+      <td>0.616</td>
+      <td>0.145</td>
+      <td>0.029</td>
+      <td>0.585</td>
+      <td>0.189</td>
+      <td>0.038</td>
+      <td>0.373</td>
+      <td>0.263</td>
+      <td>0.053</td>
+      <td>0.245</td>
+      <td>0.034</td>
+      <td>0.007</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + local omics</td>
+      <td>AG-MERF (ours)</td>
+      <td>0.976</td>
+      <td>0.041</td>
+      <td>0.008</td>
+      <td>0.989</td>
+      <td>0.019</td>
+      <td>0.004</td>
+      <td>0.902</td>
+      <td>0.094</td>
+      <td>0.019</td>
+      <td>0.887</td>
+      <td>0.111</td>
+      <td>0.022</td>
+      <td>0.926</td>
+      <td>0.074</td>
+      <td>0.015</td>
+      <td>0.925</td>
+      <td>0.103</td>
+      <td>0.021</td>
+      <td>0.850</td>
+      <td>0.192</td>
+      <td>0.038</td>
+      <td>0.070</td>
+      <td>0.037</td>
+      <td>0.007</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Clinical + local omics</td>
+      <td>WRF</td>
+      <td>0.959</td>
+      <td>0.059</td>
+      <td>0.012</td>
+      <td>0.983</td>
+      <td>0.025</td>
+      <td>0.005</td>
+      <td>0.873</td>
+      <td>0.091</td>
+      <td>0.018</td>
+      <td>0.844</td>
+      <td>0.102</td>
+      <td>0.020</td>
+      <td>0.905</td>
+      <td>0.076</td>
+      <td>0.015</td>
+      <td>0.914</td>
+      <td>0.123</td>
+      <td>0.025</td>
+      <td>0.773</td>
+      <td>0.195</td>
+      <td>0.039</td>
+      <td>0.094</td>
+      <td>0.028</td>
+      <td>0.006</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + local omics</td>
+      <td>GCN-Attention</td>
+      <td>0.885</td>
+      <td>0.107</td>
+      <td>0.021</td>
+      <td>0.952</td>
+      <td>0.050</td>
+      <td>0.010</td>
+      <td>0.804</td>
+      <td>0.116</td>
+      <td>0.023</td>
+      <td>0.789</td>
+      <td>0.131</td>
+      <td>0.026</td>
+      <td>0.850</td>
+      <td>0.099</td>
+      <td>0.020</td>
+      <td>0.834</td>
+      <td>0.153</td>
+      <td>0.031</td>
+      <td>0.743</td>
+      <td>0.244</td>
+      <td>0.049</td>
+      <td>0.147</td>
+      <td>0.048</td>
+      <td>0.010</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + local omics</td>
+      <td>JointAE-classifier</td>
+      <td>0.875</td>
+      <td>0.116</td>
+      <td>0.023</td>
+      <td>0.943</td>
+      <td>0.057</td>
+      <td>0.011</td>
+      <td>0.825</td>
+      <td>0.108</td>
+      <td>0.022</td>
+      <td>0.792</td>
+      <td>0.133</td>
+      <td>0.027</td>
+      <td>0.873</td>
+      <td>0.081</td>
+      <td>0.016</td>
+      <td>0.875</td>
+      <td>0.115</td>
+      <td>0.023</td>
+      <td>0.710</td>
+      <td>0.230</td>
+      <td>0.046</td>
+      <td>0.156</td>
+      <td>0.099</td>
+      <td>0.020</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + local omics</td>
+      <td>TabNet-SHAP</td>
+      <td>0.866</td>
+      <td>0.122</td>
+      <td>0.024</td>
+      <td>0.933</td>
+      <td>0.072</td>
+      <td>0.014</td>
+      <td>0.800</td>
+      <td>0.095</td>
+      <td>0.019</td>
+      <td>0.715</td>
+      <td>0.141</td>
+      <td>0.028</td>
+      <td>0.865</td>
+      <td>0.065</td>
+      <td>0.013</td>
+      <td>0.936</td>
+      <td>0.094</td>
+      <td>0.019</td>
+      <td>0.493</td>
+      <td>0.289</td>
+      <td>0.058</td>
+      <td>0.134</td>
+      <td>0.054</td>
+      <td>0.011</td>
+      <td>25.000</td>
+    </tr>
+    <tr>
+      <td>Clinical + local omics</td>
+      <td>CrossAMF</td>
+      <td>0.850</td>
+      <td>0.103</td>
+      <td>0.021</td>
+      <td>0.906</td>
+      <td>0.067</td>
+      <td>0.013</td>
+      <td>0.811</td>
+      <td>0.111</td>
+      <td>0.022</td>
+      <td>0.762</td>
+      <td>0.152</td>
+      <td>0.030</td>
+      <td>0.864</td>
+      <td>0.084</td>
+      <td>0.017</td>
+      <td>0.884</td>
+      <td>0.134</td>
+      <td>0.027</td>
+      <td>0.640</td>
+      <td>0.307</td>
+      <td>0.061</td>
+      <td>0.181</td>
+      <td>0.103</td>
+      <td>0.021</td>
+      <td>25.000</td>
+    </tr>
+  </tbody>
+</table></div></div></div>
+<h2>Consolidated Interpretation</h2>
+<p>综上实验结果，AG-MERF 在三类临床检测场景中均表现出稳定的风险分层能力：clinical-only branch 适用于低成本筛查，UKB-limited branch 在检测不足时引入外部蛋白先验，local-omics branch 在本地组学充分可得时取得最优表现（Tables 2-4; Figures 2-7）。</p>
+<p>与近期抑郁症预测方法的实验对比进一步显示，该框架能够在不同输入条件下保持一致的建模优势，并为后续临床低成本筛查、有限检测辅助预测和本地多组学风险分层提供统一的实验依据。</p>
+  </main>
+</body>
+</html>

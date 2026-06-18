@@ -1,0 +1,5 @@
+﻿modality,modality_label,columns_in_raw_block,features_after_target_exclusion,numeric_features_retained,mean_feature_missing_fraction,median_feature_missing_fraction,mean_sample_missing_fraction
+clinical,Clinical questionnaires,151,137,122,0.0,0.0,0.0
+inflammation,Inflammatory factors,92,92,92,0.2545454545454544,0.2545454545454545,0.2545454545454545
+proteomics,Proteomics,3936,3936,3936,0.0,0.0,0.0
+metabolomics,Metabolomics,1145,1145,1145,0.0,0.0,0.0

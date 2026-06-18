@@ -1,0 +1,158 @@
+﻿column,screen_retained,retained,reason,non_missing_count,missing_rate,n_unique,clinical_profile
+序号,False,False,"sample identifier, not a predictive questionnaire feature",55,0.0,55,clean_questionnaire
+4、性别,True,True,retained,55,0.0,2,clean_questionnaire
+5、年龄（岁）,True,True,retained,55,0.0,19,clean_questionnaire
+6、身高（cm）,True,True,retained,55,0.0,25,clean_questionnaire
+7、体重（Kg）,True,True,retained,55,0.0,31,clean_questionnaire
+8、婚姻状况：,True,True,retained,55,0.0,3,clean_questionnaire
+9、文化程度：,True,True,retained,55,0.0,5,clean_questionnaire
+10、职业：,True,True,retained,55,0.0,5,clean_questionnaire
+11、您的年收入大概：,True,True,retained,55,0.0,4,clean_questionnaire
+12、是否独生子女？,True,True,retained,55,0.0,2,clean_questionnaire
+13、平时写字、吃饭夹筷主要用哪边手（优势手）？,True,True,retained,55,0.0,2,clean_questionnaire
+14、既往史（可多选）(高血压),True,True,retained,55,0.0,2,clean_questionnaire
+14、(糖尿病),True,True,retained,55,0.0,2,clean_questionnaire
+14、(高脂血症),True,True,retained,55,0.0,2,clean_questionnaire
+14、(冠心病),True,False,retained by leakage screen but dropped for missingness or low variance,55,0.0,1,clean_questionnaire
+14、(心律失常),True,True,retained,55,0.0,2,clean_questionnaire
+14、(焦虑症),False,False,psychiatric/sleep past history or all-history negative indicator,55,0.0,2,clean_questionnaire
+14、(抑郁症),False,False,psychiatric/sleep past history or all-history negative indicator,55,0.0,2,clean_questionnaire
+14、(睡眠障碍),False,False,psychiatric/sleep past history or all-history negative indicator,55,0.0,2,clean_questionnaire
+14、(精神疾病),False,False,psychiatric/sleep past history or all-history negative indicator,55,0.0,2,clean_questionnaire
+14、(脑卒中),True,False,retained by leakage screen but dropped for missingness or low variance,55,0.0,1,clean_questionnaire
+14、(无),False,False,psychiatric/sleep past history or all-history negative indicator,55,0.0,2,clean_questionnaire
+15、家族史（可多选）(精神疾病),False,False,family psychiatric/cognitive history block,55,0.0,2,clean_questionnaire
+15、(心理疾病),False,False,family psychiatric/cognitive history block,55,0.0,2,clean_questionnaire
+15、(认知障碍疾病),False,False,family psychiatric/cognitive history block,55,0.0,2,clean_questionnaire
+15、(无),False,False,family psychiatric/cognitive history block,55,0.0,2,clean_questionnaire
+16、吸烟情况？,True,True,retained,55,0.0,3,clean_questionnaire
+17、饮酒情况？,True,True,retained,55,0.0,4,clean_questionnaire
+18、日常饮品情况？(绿茶),True,True,retained,55,0.0,2,clean_questionnaire
+18、(红茶),True,True,retained,55,0.0,2,clean_questionnaire
+18、(咖啡),True,True,retained,55,0.0,2,clean_questionnaire
+18、(酸奶),True,True,retained,55,0.0,2,clean_questionnaire
+19、服用过哪些调节情绪药物（可多选）？(无),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(帕罗西汀),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+19、(氟伏沙明),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+19、(艾司西酞普兰),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(度洛西汀),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+19、(氟西汀),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(氟哌噻吨美利曲辛片),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(米氮平),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(伏硫西汀),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+19、(曲唑酮),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(阿戈美拉汀),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+19、(其它),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、服用过哪些调节睡眠药物？(无),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(阿普唑仑),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(艾司唑仑),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(氯硝安定),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+20、(劳拉西泮),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(奥沙西泮),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(唑吡坦),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(右佐匹克隆),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(褪黑素),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+20、(其它),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+21、服用过哪些心境稳定剂？(无),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+21、(拉莫三嗪),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+21、(奥氮平),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+21、(喹硫平),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+21、(其它),False,False,psychiatric/sleep/cognitive medication history,55,0.0,2,clean_questionnaire
+22、服用过哪些改善认知药物？(无),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+22、(多奈哌齐),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+22、(加兰他敏),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+22、(美金刚),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+22、(卡巴拉汀),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+22、(其它),False,False,psychiatric/sleep/cognitive medication history,55,0.0,1,clean_questionnaire
+23、是否行经颅重复磁刺激治疗？,False,False,psychiatric treatment history,55,0.0,2,clean_questionnaire
+24、是否行心理治疗？,False,False,psychiatric treatment history,55,0.0,2,clean_questionnaire
+25、在业余时间，您是否进行有规律的体育锻炼？,True,True,retained,55,0.0,3,clean_questionnaire
+"26、(1)轻度体育锻炼（很少的用力，如瑜伽、钓鱼、保龄球、高尔夫球、打太极拳、散步）
+每周___",True,True,retained,54,0.01818181818181818,8,clean_questionnaire
+26、(2) 次，每次___,True,True,retained,55,0.0,10,clean_questionnaire
+"26、(3)分钟
+坚持时间：___",True,True,retained,54,0.01818181818181818,11,clean_questionnaire
+26、(4)年___月,True,True,retained,55,0.0,9,clean_questionnaire
+"27、(1)中等程度体育锻炼（不精疲力竭，如跳舞、快走、排球、羽毛球、轻松的游泳、骑车等）
+每周___",True,True,retained,53,0.03636363636363636,7,clean_questionnaire
+27、(2)次，每次___,True,True,retained,54,0.01818181818181818,14,clean_questionnaire
+"27、(3)  分钟
+坚持时间：___",True,True,retained,54,0.01818181818181818,9,clean_questionnaire
+27、(4)年___月,True,True,retained,55,0.0,10,clean_questionnaire
+"28、(1)强烈程度体育运动（致使心跳加速，如竞走、跑步、打篮球、剧烈游泳、快速长距离骑车等）
+每周___",True,True,retained,54,0.01818181818181818,6,clean_questionnaire
+28、(2)次，每次___,True,True,retained,55,0.0,12,clean_questionnaire
+"28、(3)  分钟
+坚持时间：___",True,True,retained,54,0.01818181818181818,8,clean_questionnaire
+28、(4)年___月,True,True,retained,55,0.0,8,clean_questionnaire
+29、您感染新冠情况是：,True,True,retained,55,0.0,3,clean_questionnaire
+30、感染新冠时是否有肺部病灶？,True,True,retained,55,0.0,2,clean_questionnaire
+31、感染新冠应用哪些药物治疗？(辉瑞Paxlovid),True,True,retained,55,0.0,2,clean_questionnaire
+31、(阿兹夫定),True,True,retained,55,0.0,2,clean_questionnaire
+31、(激素),True,False,retained by leakage screen but dropped for missingness or low variance,55,0.0,1,clean_questionnaire
+31、(丙球),True,False,retained by leakage screen but dropped for missingness or low variance,55,0.0,1,clean_questionnaire
+31、(其它),True,True,retained,55,0.0,2,clean_questionnaire
+32、新冠感染距离现在多长时间（月）？,True,False,retained by leakage screen but dropped for missingness or low variance,37,0.32727272727272727,15,clean_questionnaire
+33、您完成了几次新冠疫苗接种？,True,True,retained,55,0.0,5,clean_questionnaire
+34、根据过去的两周的状况，请您回答是否存在下列描述的状况及频率，请看清楚问题后选择符合您的选项。—1.感觉紧张，焦虑或急切,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+34、2.不能够停止或控制担忧,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+34、3.对各种各样的事情担忧过多,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+34、4.很难放松下来,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+34、5.由于不安而无法静坐,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+34、6.变得容易烦恼或急躁,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+34、7.感到似乎将有可怕的事情发生而害怕,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+GAD-7总分,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,22,clean_questionnaire
+GAD-7程度分级(0无焦虑症状，1轻度，2中度，3重度）,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+35、在过去的两周内，以下情况烦扰您有多频繁？—1.做事时提不起劲或没有兴趣,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、2.感到心情低落，沮丧或绝望,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、3.入睡困难，睡不服稳或睡眠过多,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、4.感觉疲倦或没有活力,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、5.食欲不振或吃太多,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、6.觉得自己很糟或觉得自己很失败，或让自己或家人失望,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、7.对事物专注有困难，例如阅读报纸或看电视时,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、8.动作或说话速度缓慢到他人已经发觉？或正好相反-烦躁或坐立不安、动来动去的情况更胜于平常,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+35、9.有不如死掉或用某种方式伤害自己的念头,False,False,PHQ-9/label-derived outcome information,55,0.0,4,clean_questionnaire
+PHQ-9总分,False,False,PHQ-9/label-derived outcome information,55,0.0,23,clean_questionnaire
+有无抑郁（0，否，1，是）,False,False,PHQ-9/label-derived outcome information,55,0.0,2,clean_questionnaire
+程度（0、0-4无抑郁，1、5-9轻度，2、10-14中度，3、15-19中重度，4、≥20重度）,False,False,PHQ-9/label-derived outcome information,55,0.0,5,clean_questionnaire
+有无MDD（0：无，1：有）,False,False,PHQ-9/label-derived outcome information,55,0.0,2,clean_questionnaire
+36、对于以下问题，请您圈出近1个月以来最符合您的睡眠情况的数字。—1：入睡困难,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+36、2：睡眠维持困难,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+36、3：早醒,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+36、4：您认为您的失眠在多大程度上影响了你的日常功能？,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+36、5：你的失眠问题影响了你的生活质量，你觉得在别人眼中你的失眠情况如何？,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+36、6：您对目前的睡眠问题的担心/痛苦程度如何？,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+37、对您目前的睡眠模式满意/不满意程度如何？,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,5,clean_questionnaire
+ISI总分,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,19,clean_questionnaire
+ISI程度分级(0没有临床意义失眠，1亚临床失眠（轻度），2临床失眠（中度），3临床失眠（重度））,False,False,GAD-7/ISI symptom scale close to depression phenotype,55,0.0,4,clean_questionnaire
+40、请根据过去一个月您的情况，选出最符合你的一项阐述。—1.当事情发生变化时，我能够适应,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、2.无论人生路途中发生任何事情，我都能处理它,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、3.面临难题时，我试着去看到事物积极的一面,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、4.历经磨练会让我更有力量,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、5.我很容易从疾病、受伤、困难中恢复过来,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、6.我相信即使遇到障碍我也能够实现我的目标,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、7.压力之下我仍然能够集中精神的思考问题,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、8.我不会轻易的被失败打倒,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、9.在处理生活中的失败和困难时，我觉得我是个坚强的人,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+40、10.我能够处理一些不愉快或痛苦的感觉，例如悲伤、害怕和生气,False,False,resilience psychological scale,55,0.0,5,clean_questionnaire
+CD-RISC-10总分,False,False,resilience psychological scale,55,0.0,27,clean_questionnaire
+41、请根据每个句子与您性格相符合的程度进行选择：—1.我觉得大部分人基本上是心怀善意的,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、2.我对人多的聚会感到乏味,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、3.我是个勇于冒险、突破常规的人,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、4.我喜欢冒险,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、5.我尽量避免参加人多的聚会和嘈杂的环境,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、6.我喜欢一开头就把事情计划好,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、7.我常担忧一些无关紧要的事情,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、8.我工作或学习很勤奋,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、9.虽然社会上有些骗子，但我觉得大部分人还是可信的,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、10.我身上具有别人没有的冒险精神,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、11我常常感到内心不踏实,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、12.我常担心有什么不好的事要发生,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、13.尽管人类社会存在一些阴暗的东西（如战争、罪恶、欺诈），我仍然相信人性总的来说是善良的,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、14.我喜欢参加社交与娱乐聚会,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+41、15.做事讲究逻辑和条理是我的一个特点,False,False,personality psychological scale,55,0.0,6,clean_questionnaire
+神经质,False,False,personality psychological scale,55,0.0,14,clean_questionnaire
+尽责性,False,False,personality psychological scale,55,0.0,12,clean_questionnaire
+宜人性,False,False,personality psychological scale,55,0.0,13,clean_questionnaire
+开放性,False,False,personality psychological scale,55,0.0,15,clean_questionnaire
+外向性,False,False,personality psychological scale,55,0.0,15,clean_questionnaire

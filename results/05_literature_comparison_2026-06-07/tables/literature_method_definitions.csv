@@ -1,0 +1,6 @@
+﻿method,reference,source_url,core
+TabNet-SHAP,"Predicting Depression Using Interpretable TabNet, Mathematics 2023",https://www.mdpi.com/2227-7390/11/14/3145,Attentive tabular deep learning model; SHAP used for interpretation in the source paper.
+WRF,"Detecting depression severity using weighted random forest and oxidative stress biomarkers, Scientific Reports 2024",https://www.nature.com/articles/s41598-024-67251-y,Class-weighted random forest for imbalanced depression prediction.
+JointAE-classifier,"Decoding depression with blood DNA methylation ML/DL, Translational Psychiatry 2024",https://www.nature.com/articles/s41398-024-02992-y,Joint autoencoder reconstruction and phenotype classification.
+CrossAMF,"Automatic depression prediction via CrossAMF, Computers and Electrical Engineering 2024",https://www.sciencedirect.com/science/article/abs/pii/S0045790624003410,Separate modality encoders followed by cross-modal attention fusion.
+GCN-Attention,"GCN with attention for MDD diagnosis using plasma biomarkers and neuroimaging, Journal of Affective Disorders 2024",https://www.sciencedirect.com/science/article/abs/pii/S0165032724008802,Feature-graph message passing with attention-weighted classification.
